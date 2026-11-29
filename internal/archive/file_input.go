@@ -45,12 +45,14 @@ func NewZIPSource(opener InputOpener) *Source {
 	return NewSource(opener, registry)
 }
 
-// NewStandardSource constructs an ArchiveSource with all standard-library
-// drivers. TAR.GZ is registered before TAR so compressed inputs are inspected
-// structurally before the plain TAR checksum probe.
+// NewStandardSource constructs an ArchiveSource with every bundled driver.
+// Definite-signature formats are registered before TAR so compressed inputs
+// are inspected structurally before the plain TAR checksum probe.
 func NewStandardSource(opener InputOpener) *Source {
 	registry := NewRegistry()
 	_ = RegisterZIP(registry)
+	_ = RegisterSevenZip(registry)
+	_ = RegisterRAR(registry)
 	_ = RegisterTARGZ(registry)
 	_ = RegisterTAR(registry)
 	return NewSource(opener, registry)
